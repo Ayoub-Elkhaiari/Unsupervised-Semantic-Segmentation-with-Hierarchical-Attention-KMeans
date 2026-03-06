@@ -1,0 +1,33 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Output eval images
+outputs/eval/
+
+# Model weights & config (usually large files, not meant for git)
+outputs/train/model.weights.h5
+outputs/train/config.txt
+
+# Data (large datasets, should not be in git)
+data/
+
+# Windows thumbnail cache
+Thumbs.db
+
+# Python environment
+.env
+venv/
+.venv/
+*.egg-info/
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
