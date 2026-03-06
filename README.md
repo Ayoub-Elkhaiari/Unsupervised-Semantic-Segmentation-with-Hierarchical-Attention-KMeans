@@ -44,6 +44,8 @@ Trained for **30 epochs** on CPU at **image size 64×64**, evaluated on the vali
 
 > Baseline before fixes (1 epoch, collapsed training): NMI=0.00, ARI=0.00, pixel accuracy=0.048.
 
+<img width="332" height="115" alt="Screenshot 2026-03-06 033533" src="https://github.com/user-attachments/assets/c5db4f8b-d844-4fc2-b7a2-15125f68e3bd" />
+
 These results are a **CPU-only baseline**. Retraining on GPU at image size 128 with 50+ epochs is expected to push boundary precision/recall above 0.35.
 
 ---
@@ -169,6 +171,10 @@ Outputs:
 - `outputs/eval/overlay_XXXX.png` — segmentation overlays for each image
 - `outputs/eval/latent_clusters.png` — UMAP/t-SNE visualization of the learned latent space
 - Console metrics (NMI, ARI, pixel accuracy, boundary precision/recall) if masks are available
+<img width="1080" height="900" alt="latent_clusters" src="https://github.com/user-attachments/assets/96de111b-d468-4df5-a1ab-44d454f7d175" />
+<img width="900" height="900" alt="overlay_0004" src="https://github.com/user-attachments/assets/4456e357-4d5d-4311-a1c5-9d4b089aa779" />
+
+
 
 ---
 
@@ -192,6 +198,7 @@ Epoch 15/30 [train]  con=5.02  clu=0.207  smooth=0.038  entropy=-1.780
 # Final convergence
 Epoch 30/30 [train]  con=4.81  clu=0.157  smooth=0.042  entropy=-1.853
 ```
+<img width="1901" height="1029" alt="Screenshot 2026-03-06 033556" src="https://github.com/user-attachments/assets/9848d997-6359-4d9b-8d45-f9151e7f0d37" />
 
 Warning signs to watch for:
 - `clu` dropping instantly to 0.000 → cluster collapse, increase `entropy_weight`
@@ -205,8 +212,8 @@ Warning signs to watch for:
 For faster training, clone and run on a free Colab GPU:
 
 ```python
-!git clone https://github.com/yourname/segmentation_att_kmeans
-%cd segmentation_att_kmeans
+!git clone https://github.com/Ayoub-Elkhaiari/Unsupervised-Semantic-Segmentation-with-Hierarchical-Attention-KMeans.git
+%cd Unsupervised-Semantic-Segmentation-with-Hierarchical-Attention-KMeans
 !pip install -r requirements.txt
 
 !python -m scripts.train \
